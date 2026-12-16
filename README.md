@@ -7,7 +7,9 @@ Ying Huang, Wencan Zhang, Brian Y. Lim · National University of Singapore
 
 [Project website](https://yyyinghuang.github.io/AlignFace/) · [Paper](https://arxiv.org/pdf/2608.14130) · [Technical guide](docs/usage.md)
 
-This working tree integrates the research website and Python inference package. Code licensing and weight redistribution review are still pending; see [license and third-party notices](#license-and-third-party-notices).
+Official implementation of AlignFace (ACM Multimedia 2026),
+including the inference package, pretrained checkpoints,
+and examples for face similarity evaluation and training.
 
 
 Face similarity with 20 interpretable concepts. Score one pair, process batches,
@@ -15,8 +17,8 @@ or use AlignFace as a frozen metric in your training loop.
 
 ## Get the code and install
 
-Python 3.10 and Git LFS are required for the source release with bundled weights.
-The commands below apply once this release is merged and its LFS weights are uploaded:
+Python 3.10 and Git LFS are required.
+Follow the steps below to install AlignFace and download the pretrained checkpoints:
 
 ```bash
 git lfs install
@@ -25,9 +27,6 @@ cd AlignFace
 git lfs pull
 python -m pip install -e .
 ```
-
-Already downloaded the release ZIP? Enter its `open-source` folder and run
-`python -m pip install -e .`. Model weights are included; no API key is needed.
 
 ## First test
 
@@ -92,7 +91,7 @@ use a fixed reference percentile and preserve raw-score order; they are not matc
 probabilities. **Pair-level GAM inference is experimental.** Gradient support
 does not establish downstream training effectiveness.
 
-[Technical details and training guidance](docs/usage.md) · [License/release status](#license-and-third-party-notices)
+[Technical details and training guidance](docs/usage.md) · [License](#license-and-third-party-notices)
 
 ## Repository layout
 
@@ -101,14 +100,20 @@ does not establish downstream training effectiveness.
 - `examples/`, `tests/`, `scripts/`: synthetic demos, checks, and evaluation utilities.
 - `docs/`: static project website and paper; GitHub Actions deploys only this directory.
 
-Raw research face images and human-study tables are not redistributed. See [third-party notices](#license-and-third-party-notices).
+## FACETS Dataset
+
+The FACETS dataset is not publicly available at this time
+due to data redistribution considerations.
 
 ## License and third-party notices
 
-The project code/weight license is pending selection; see [LICENSE](LICENSE).
-Upstream model and training-data redistribution terms must be confirmed before
-publishing weights. Release also requires uploading the Git LFS weights, checking
-the documented installation, and finalizing the paper citation.
+The AlignFace source code is licensed under the MIT License.
+See [LICENSE](LICENSE) for details.
+
+Pretrained checkpoints and third-party components are
+subject to their respective licensing terms.
+
+The FACETS dataset is not covered by this license.
 
 - **Models:** CLIP uses `openai/clip-vit-base-patch32`; FLIP uses
   `P01son/FaceCLIP-base-32`. Their parameters, tokenizers, and configurations retain
